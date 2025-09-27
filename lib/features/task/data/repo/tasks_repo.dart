@@ -1,7 +1,11 @@
 
-import '../../model/add_task_response/add_task_response_model.dart';
-import '../../model/task_model.dart';
-  import '../../model/task_request/add_task_request.dart';
+
+import 'package:todoapp/features/task/model/update_task/update_task_request/update_task_request.dart';
+import 'package:todoapp/features/task/model/update_task/update_task_response/update_task_response.dart';
+
+import '../../model/add_task/add_task_request/add_task_request.dart';
+import '../../model/add_task/add_task_response/add_task_response_model.dart';
+import '../../model/task_model/task_model.dart';
 import '../api/api_service.dart';
 
   class TasksRepo {
@@ -14,10 +18,10 @@ import '../api/api_service.dart';
     Future< AddTaskResponseModel> addTasks( AddTaskRequestModel addTaskModel) async{
       return await apiService.createTask(addTaskModel);
     }
-    Future<void> editTasks(int id,AddTaskRequestModel request) async{
-       await apiService.updateTask(id,request);
+    Future<UpdateTaskResponseModel> editTasks(String id,UpdateTaskRequestModel request) async{
+     return  await apiService.updateTask(id,request);
     }
-    Future<void> deleteTasks(int id) async{
+    Future<void> deleteTasks(String id) async{
        await apiService.deleteTask(id);
     }
   }

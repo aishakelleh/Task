@@ -17,6 +17,8 @@ mixin _$TaskState {
   TaskStatus get taskStatus;
   List<TaskModel> get tasks;
   String? get errorMassage;
+  FilterType get activeFilter;
+  List<TaskModel> get filteredTasks;
 
   /// Create a copy of TaskState
   /// with the given fields replaced by the non-null parameter values.
@@ -34,16 +36,25 @@ mixin _$TaskState {
                 other.taskStatus == taskStatus) &&
             const DeepCollectionEquality().equals(other.tasks, tasks) &&
             (identical(other.errorMassage, errorMassage) ||
-                other.errorMassage == errorMassage));
+                other.errorMassage == errorMassage) &&
+            (identical(other.activeFilter, activeFilter) ||
+                other.activeFilter == activeFilter) &&
+            const DeepCollectionEquality()
+                .equals(other.filteredTasks, filteredTasks));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, taskStatus,
-      const DeepCollectionEquality().hash(tasks), errorMassage);
+  int get hashCode => Object.hash(
+      runtimeType,
+      taskStatus,
+      const DeepCollectionEquality().hash(tasks),
+      errorMassage,
+      activeFilter,
+      const DeepCollectionEquality().hash(filteredTasks));
 
   @override
   String toString() {
-    return 'TaskState(taskStatus: $taskStatus, tasks: $tasks, errorMassage: $errorMassage)';
+    return 'TaskState(taskStatus: $taskStatus, tasks: $tasks, errorMassage: $errorMassage, activeFilter: $activeFilter, filteredTasks: $filteredTasks)';
   }
 }
 
@@ -53,7 +64,11 @@ abstract mixin class $TaskStateCopyWith<$Res> {
       _$TaskStateCopyWithImpl;
   @useResult
   $Res call(
-      {TaskStatus taskStatus, List<TaskModel> tasks, String? errorMassage});
+      {TaskStatus taskStatus,
+      List<TaskModel> tasks,
+      String? errorMassage,
+      FilterType activeFilter,
+      List<TaskModel> filteredTasks});
 }
 
 /// @nodoc
@@ -71,6 +86,8 @@ class _$TaskStateCopyWithImpl<$Res> implements $TaskStateCopyWith<$Res> {
     Object? taskStatus = null,
     Object? tasks = null,
     Object? errorMassage = freezed,
+    Object? activeFilter = null,
+    Object? filteredTasks = null,
   }) {
     return _then(_self.copyWith(
       taskStatus: null == taskStatus
@@ -85,6 +102,14 @@ class _$TaskStateCopyWithImpl<$Res> implements $TaskStateCopyWith<$Res> {
           ? _self.errorMassage
           : errorMassage // ignore: cast_nullable_to_non_nullable
               as String?,
+      activeFilter: null == activeFilter
+          ? _self.activeFilter
+          : activeFilter // ignore: cast_nullable_to_non_nullable
+              as FilterType,
+      filteredTasks: null == filteredTasks
+          ? _self.filteredTasks
+          : filteredTasks // ignore: cast_nullable_to_non_nullable
+              as List<TaskModel>,
     ));
   }
 }
@@ -183,14 +208,19 @@ extension TaskStatePatterns on TaskState {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
     TResult Function(
-            TaskStatus taskStatus, List<TaskModel> tasks, String? errorMassage)?
+            TaskStatus taskStatus,
+            List<TaskModel> tasks,
+            String? errorMassage,
+            FilterType activeFilter,
+            List<TaskModel> filteredTasks)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _TaskState() when $default != null:
-        return $default(_that.taskStatus, _that.tasks, _that.errorMassage);
+        return $default(_that.taskStatus, _that.tasks, _that.errorMassage,
+            _that.activeFilter, _that.filteredTasks);
       case _:
         return orElse();
     }
@@ -212,13 +242,18 @@ extension TaskStatePatterns on TaskState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
     TResult Function(
-            TaskStatus taskStatus, List<TaskModel> tasks, String? errorMassage)
+            TaskStatus taskStatus,
+            List<TaskModel> tasks,
+            String? errorMassage,
+            FilterType activeFilter,
+            List<TaskModel> filteredTasks)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _TaskState():
-        return $default(_that.taskStatus, _that.tasks, _that.errorMassage);
+        return $default(_that.taskStatus, _that.tasks, _that.errorMassage,
+            _that.activeFilter, _that.filteredTasks);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -239,13 +274,18 @@ extension TaskStatePatterns on TaskState {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
     TResult? Function(
-            TaskStatus taskStatus, List<TaskModel> tasks, String? errorMassage)?
+            TaskStatus taskStatus,
+            List<TaskModel> tasks,
+            String? errorMassage,
+            FilterType activeFilter,
+            List<TaskModel> filteredTasks)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _TaskState() when $default != null:
-        return $default(_that.taskStatus, _that.tasks, _that.errorMassage);
+        return $default(_that.taskStatus, _that.tasks, _that.errorMassage,
+            _that.activeFilter, _that.filteredTasks);
       case _:
         return null;
     }
@@ -258,8 +298,11 @@ class _TaskState implements TaskState {
   _TaskState(
       {this.taskStatus = TaskStatus.initial,
       final List<TaskModel> tasks = const [],
-      this.errorMassage})
-      : _tasks = tasks;
+      this.errorMassage,
+      this.activeFilter = FilterType.all,
+      final List<TaskModel> filteredTasks = const []})
+      : _tasks = tasks,
+        _filteredTasks = filteredTasks;
 
   @override
   @JsonKey()
@@ -275,6 +318,17 @@ class _TaskState implements TaskState {
 
   @override
   final String? errorMassage;
+  @override
+  @JsonKey()
+  final FilterType activeFilter;
+  final List<TaskModel> _filteredTasks;
+  @override
+  @JsonKey()
+  List<TaskModel> get filteredTasks {
+    if (_filteredTasks is EqualUnmodifiableListView) return _filteredTasks;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_filteredTasks);
+  }
 
   /// Create a copy of TaskState
   /// with the given fields replaced by the non-null parameter values.
@@ -293,16 +347,25 @@ class _TaskState implements TaskState {
                 other.taskStatus == taskStatus) &&
             const DeepCollectionEquality().equals(other._tasks, _tasks) &&
             (identical(other.errorMassage, errorMassage) ||
-                other.errorMassage == errorMassage));
+                other.errorMassage == errorMassage) &&
+            (identical(other.activeFilter, activeFilter) ||
+                other.activeFilter == activeFilter) &&
+            const DeepCollectionEquality()
+                .equals(other._filteredTasks, _filteredTasks));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, taskStatus,
-      const DeepCollectionEquality().hash(_tasks), errorMassage);
+  int get hashCode => Object.hash(
+      runtimeType,
+      taskStatus,
+      const DeepCollectionEquality().hash(_tasks),
+      errorMassage,
+      activeFilter,
+      const DeepCollectionEquality().hash(_filteredTasks));
 
   @override
   String toString() {
-    return 'TaskState(taskStatus: $taskStatus, tasks: $tasks, errorMassage: $errorMassage)';
+    return 'TaskState(taskStatus: $taskStatus, tasks: $tasks, errorMassage: $errorMassage, activeFilter: $activeFilter, filteredTasks: $filteredTasks)';
   }
 }
 
@@ -315,7 +378,11 @@ abstract mixin class _$TaskStateCopyWith<$Res>
   @override
   @useResult
   $Res call(
-      {TaskStatus taskStatus, List<TaskModel> tasks, String? errorMassage});
+      {TaskStatus taskStatus,
+      List<TaskModel> tasks,
+      String? errorMassage,
+      FilterType activeFilter,
+      List<TaskModel> filteredTasks});
 }
 
 /// @nodoc
@@ -333,6 +400,8 @@ class __$TaskStateCopyWithImpl<$Res> implements _$TaskStateCopyWith<$Res> {
     Object? taskStatus = null,
     Object? tasks = null,
     Object? errorMassage = freezed,
+    Object? activeFilter = null,
+    Object? filteredTasks = null,
   }) {
     return _then(_TaskState(
       taskStatus: null == taskStatus
@@ -347,6 +416,14 @@ class __$TaskStateCopyWithImpl<$Res> implements _$TaskStateCopyWith<$Res> {
           ? _self.errorMassage
           : errorMassage // ignore: cast_nullable_to_non_nullable
               as String?,
+      activeFilter: null == activeFilter
+          ? _self.activeFilter
+          : activeFilter // ignore: cast_nullable_to_non_nullable
+              as FilterType,
+      filteredTasks: null == filteredTasks
+          ? _self._filteredTasks
+          : filteredTasks // ignore: cast_nullable_to_non_nullable
+              as List<TaskModel>,
     ));
   }
 }

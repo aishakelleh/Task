@@ -9,7 +9,6 @@ class MainCard extends StatelessWidget {
     return Card(
       color: AppColors.secondaryColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
-      margin: EdgeInsets.all(16.h),
       child: Padding(
         padding: EdgeInsets.all(16.h),
         child: Column(
