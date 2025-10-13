@@ -24,7 +24,7 @@ class BottomNavBar extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                  flex: 1,
+                  flex: 0,
                   child: IconButton(
                     iconSize: currentIndex == 0 ? 25.sp : 20.sp,
                     color: currentIndex == 0
@@ -50,7 +50,7 @@ class BottomNavBar extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  flex: 1,
+                  flex: 4,
                   child: IconButton(
                     iconSize: currentIndex == 3 ? 25.sp : 20.sp,
                     color: currentIndex == 3
