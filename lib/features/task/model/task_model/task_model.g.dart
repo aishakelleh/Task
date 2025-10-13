@@ -15,7 +15,7 @@ TaskModel _$TaskModelFromJson(Map<String, dynamic> json) => TaskModel(
       updatedAt: json['updatedAt'] as String,
       startDate: json['startDate'] as String,
       endDate: json['endDate'] as String,
-      statusValue: json['type'] as String,
+      type: json['type'] as String,
     );
 
 Map<String, dynamic> _$TaskModelToJson(TaskModel instance) => <String, dynamic>{
@@ -27,5 +27,5 @@ Map<String, dynamic> _$TaskModelToJson(TaskModel instance) => <String, dynamic>{
       'updatedAt': instance.updatedAt,
       'startDate': instance.startDate,
       'endDate': instance.endDate,
-      'type': instance.statusValue,
+      'type': instance.type,
     };

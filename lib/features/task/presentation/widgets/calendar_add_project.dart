@@ -6,7 +6,7 @@ class CalendarAddProject extends StatelessWidget {
   final DateTime date;
   final void Function() onPressed;
 
-  CalendarAddProject(
+  const CalendarAddProject(
       {super.key,
       required this.title,
       required this.date,

@@ -45,7 +45,6 @@ class _AddProjectPageState extends State<AddProjectPage> {
       final taskCubit = context.read<TaskCubit>();
       final dateTimeState = context.read<DateTimeCubit>().state;
 
-      // هنا نقوم بالتحويل إلى String عند الإرسال (وهذا صحيح)
       final request = AddTaskRequestModel(
         taskGroup: taskController.text,
         projectName: projectController.text,
@@ -112,18 +111,14 @@ class _AddProjectPageState extends State<AddProjectPage> {
                       final dateTimeCubit = context.read<DateTimeCubit>();
                       return Column(
                         children: [
-                          // 🔽🔽🔽 التعديل الحاسم هنا 🔽🔽🔽
                           CalendarAddProject(
                             title: 'Start Date',
-                            // إذا كان selectStartDate هو null، استخدم تاريخ اليوم كقيمة افتراضية للعرض
                             date: dateTimeState.selectStartDate ?? DateTime.now(),
                             onPressed: () => dateTimeCubit.selectStartDate(context),
                           ),
                           SizedBox(height: 20.h),
-                          // 🔽🔽🔽 والتعديل الحاسم هنا 🔽🔽🔽
                           CalendarAddProject(
                             title: 'End Date',
-                            // إذا كان selectEndDate هو null، استخدم تاريخ اليوم كقيمة افتراضية للعرض
                             date: dateTimeState.selectEndDate ?? DateTime.now(),
                             onPressed: () => dateTimeCubit.selectEndDate(context),
                           ),

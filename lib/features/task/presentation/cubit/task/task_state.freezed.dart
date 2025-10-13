@@ -16,9 +16,12 @@ T _$identity<T>(T value) => value;
 mixin _$TaskState {
   TaskStatus get taskStatus;
   List<TaskModel> get tasks;
-  String? get errorMassage;
-  FilterType get activeFilter;
   List<TaskModel> get filteredTasks;
+  Map<String, List<TaskModel>> get groupedTasks;
+  Map<String, List<TaskModel>> get groupedProject;
+  FilterType get activeFilter;
+  DateTime? get activeDateFilter;
+  String get errorMassage;
 
   /// Create a copy of TaskState
   /// with the given fields replaced by the non-null parameter values.
@@ -35,12 +38,18 @@ mixin _$TaskState {
             (identical(other.taskStatus, taskStatus) ||
                 other.taskStatus == taskStatus) &&
             const DeepCollectionEquality().equals(other.tasks, tasks) &&
-            (identical(other.errorMassage, errorMassage) ||
-                other.errorMassage == errorMassage) &&
+            const DeepCollectionEquality()
+                .equals(other.filteredTasks, filteredTasks) &&
+            const DeepCollectionEquality()
+                .equals(other.groupedTasks, groupedTasks) &&
+            const DeepCollectionEquality()
+                .equals(other.groupedProject, groupedProject) &&
             (identical(other.activeFilter, activeFilter) ||
                 other.activeFilter == activeFilter) &&
-            const DeepCollectionEquality()
-                .equals(other.filteredTasks, filteredTasks));
+            (identical(other.activeDateFilter, activeDateFilter) ||
+                other.activeDateFilter == activeDateFilter) &&
+            (identical(other.errorMassage, errorMassage) ||
+                other.errorMassage == errorMassage));
   }
 
   @override
@@ -48,13 +57,16 @@ mixin _$TaskState {
       runtimeType,
       taskStatus,
       const DeepCollectionEquality().hash(tasks),
-      errorMassage,
+      const DeepCollectionEquality().hash(filteredTasks),
+      const DeepCollectionEquality().hash(groupedTasks),
+      const DeepCollectionEquality().hash(groupedProject),
       activeFilter,
-      const DeepCollectionEquality().hash(filteredTasks));
+      activeDateFilter,
+      errorMassage);
 
   @override
   String toString() {
-    return 'TaskState(taskStatus: $taskStatus, tasks: $tasks, errorMassage: $errorMassage, activeFilter: $activeFilter, filteredTasks: $filteredTasks)';
+    return 'TaskState(taskStatus: $taskStatus, tasks: $tasks, filteredTasks: $filteredTasks, groupedTasks: $groupedTasks, groupedProject: $groupedProject, activeFilter: $activeFilter, activeDateFilter: $activeDateFilter, errorMassage: $errorMassage)';
   }
 }
 
@@ -66,9 +78,12 @@ abstract mixin class $TaskStateCopyWith<$Res> {
   $Res call(
       {TaskStatus taskStatus,
       List<TaskModel> tasks,
-      String? errorMassage,
+      List<TaskModel> filteredTasks,
+      Map<String, List<TaskModel>> groupedTasks,
+      Map<String, List<TaskModel>> groupedProject,
       FilterType activeFilter,
-      List<TaskModel> filteredTasks});
+      DateTime? activeDateFilter,
+      String errorMassage});
 }
 
 /// @nodoc
@@ -85,9 +100,12 @@ class _$TaskStateCopyWithImpl<$Res> implements $TaskStateCopyWith<$Res> {
   $Res call({
     Object? taskStatus = null,
     Object? tasks = null,
-    Object? errorMassage = freezed,
-    Object? activeFilter = null,
     Object? filteredTasks = null,
+    Object? groupedTasks = null,
+    Object? groupedProject = null,
+    Object? activeFilter = null,
+    Object? activeDateFilter = freezed,
+    Object? errorMassage = null,
   }) {
     return _then(_self.copyWith(
       taskStatus: null == taskStatus
@@ -98,18 +116,30 @@ class _$TaskStateCopyWithImpl<$Res> implements $TaskStateCopyWith<$Res> {
           ? _self.tasks
           : tasks // ignore: cast_nullable_to_non_nullable
               as List<TaskModel>,
-      errorMassage: freezed == errorMassage
-          ? _self.errorMassage
-          : errorMassage // ignore: cast_nullable_to_non_nullable
-              as String?,
-      activeFilter: null == activeFilter
-          ? _self.activeFilter
-          : activeFilter // ignore: cast_nullable_to_non_nullable
-              as FilterType,
       filteredTasks: null == filteredTasks
           ? _self.filteredTasks
           : filteredTasks // ignore: cast_nullable_to_non_nullable
               as List<TaskModel>,
+      groupedTasks: null == groupedTasks
+          ? _self.groupedTasks
+          : groupedTasks // ignore: cast_nullable_to_non_nullable
+              as Map<String, List<TaskModel>>,
+      groupedProject: null == groupedProject
+          ? _self.groupedProject
+          : groupedProject // ignore: cast_nullable_to_non_nullable
+              as Map<String, List<TaskModel>>,
+      activeFilter: null == activeFilter
+          ? _self.activeFilter
+          : activeFilter // ignore: cast_nullable_to_non_nullable
+              as FilterType,
+      activeDateFilter: freezed == activeDateFilter
+          ? _self.activeDateFilter
+          : activeDateFilter // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      errorMassage: null == errorMassage
+          ? _self.errorMassage
+          : errorMassage // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -210,17 +240,27 @@ extension TaskStatePatterns on TaskState {
     TResult Function(
             TaskStatus taskStatus,
             List<TaskModel> tasks,
-            String? errorMassage,
+            List<TaskModel> filteredTasks,
+            Map<String, List<TaskModel>> groupedTasks,
+            Map<String, List<TaskModel>> groupedProject,
             FilterType activeFilter,
-            List<TaskModel> filteredTasks)?
+            DateTime? activeDateFilter,
+            String errorMassage)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _TaskState() when $default != null:
-        return $default(_that.taskStatus, _that.tasks, _that.errorMassage,
-            _that.activeFilter, _that.filteredTasks);
+        return $default(
+            _that.taskStatus,
+            _that.tasks,
+            _that.filteredTasks,
+            _that.groupedTasks,
+            _that.groupedProject,
+            _that.activeFilter,
+            _that.activeDateFilter,
+            _that.errorMassage);
       case _:
         return orElse();
     }
@@ -244,16 +284,26 @@ extension TaskStatePatterns on TaskState {
     TResult Function(
             TaskStatus taskStatus,
             List<TaskModel> tasks,
-            String? errorMassage,
+            List<TaskModel> filteredTasks,
+            Map<String, List<TaskModel>> groupedTasks,
+            Map<String, List<TaskModel>> groupedProject,
             FilterType activeFilter,
-            List<TaskModel> filteredTasks)
+            DateTime? activeDateFilter,
+            String errorMassage)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _TaskState():
-        return $default(_that.taskStatus, _that.tasks, _that.errorMassage,
-            _that.activeFilter, _that.filteredTasks);
+        return $default(
+            _that.taskStatus,
+            _that.tasks,
+            _that.filteredTasks,
+            _that.groupedTasks,
+            _that.groupedProject,
+            _that.activeFilter,
+            _that.activeDateFilter,
+            _that.errorMassage);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -276,16 +326,26 @@ extension TaskStatePatterns on TaskState {
     TResult? Function(
             TaskStatus taskStatus,
             List<TaskModel> tasks,
-            String? errorMassage,
+            List<TaskModel> filteredTasks,
+            Map<String, List<TaskModel>> groupedTasks,
+            Map<String, List<TaskModel>> groupedProject,
             FilterType activeFilter,
-            List<TaskModel> filteredTasks)?
+            DateTime? activeDateFilter,
+            String errorMassage)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _TaskState() when $default != null:
-        return $default(_that.taskStatus, _that.tasks, _that.errorMassage,
-            _that.activeFilter, _that.filteredTasks);
+        return $default(
+            _that.taskStatus,
+            _that.tasks,
+            _that.filteredTasks,
+            _that.groupedTasks,
+            _that.groupedProject,
+            _that.activeFilter,
+            _that.activeDateFilter,
+            _that.errorMassage);
       case _:
         return null;
     }
@@ -295,14 +355,19 @@ extension TaskStatePatterns on TaskState {
 /// @nodoc
 
 class _TaskState implements TaskState {
-  _TaskState(
+  const _TaskState(
       {this.taskStatus = TaskStatus.initial,
       final List<TaskModel> tasks = const [],
-      this.errorMassage,
+      final List<TaskModel> filteredTasks = const [],
+      final Map<String, List<TaskModel>> groupedTasks = const {},
+      final Map<String, List<TaskModel>> groupedProject = const {},
       this.activeFilter = FilterType.all,
-      final List<TaskModel> filteredTasks = const []})
+      this.activeDateFilter,
+      this.errorMassage = ''})
       : _tasks = tasks,
-        _filteredTasks = filteredTasks;
+        _filteredTasks = filteredTasks,
+        _groupedTasks = groupedTasks,
+        _groupedProject = groupedProject;
 
   @override
   @JsonKey()
@@ -316,11 +381,6 @@ class _TaskState implements TaskState {
     return EqualUnmodifiableListView(_tasks);
   }
 
-  @override
-  final String? errorMassage;
-  @override
-  @JsonKey()
-  final FilterType activeFilter;
   final List<TaskModel> _filteredTasks;
   @override
   @JsonKey()
@@ -329,6 +389,33 @@ class _TaskState implements TaskState {
     // ignore: implicit_dynamic_type
     return EqualUnmodifiableListView(_filteredTasks);
   }
+
+  final Map<String, List<TaskModel>> _groupedTasks;
+  @override
+  @JsonKey()
+  Map<String, List<TaskModel>> get groupedTasks {
+    if (_groupedTasks is EqualUnmodifiableMapView) return _groupedTasks;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_groupedTasks);
+  }
+
+  final Map<String, List<TaskModel>> _groupedProject;
+  @override
+  @JsonKey()
+  Map<String, List<TaskModel>> get groupedProject {
+    if (_groupedProject is EqualUnmodifiableMapView) return _groupedProject;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableMapView(_groupedProject);
+  }
+
+  @override
+  @JsonKey()
+  final FilterType activeFilter;
+  @override
+  final DateTime? activeDateFilter;
+  @override
+  @JsonKey()
+  final String errorMassage;
 
   /// Create a copy of TaskState
   /// with the given fields replaced by the non-null parameter values.
@@ -346,12 +433,18 @@ class _TaskState implements TaskState {
             (identical(other.taskStatus, taskStatus) ||
                 other.taskStatus == taskStatus) &&
             const DeepCollectionEquality().equals(other._tasks, _tasks) &&
-            (identical(other.errorMassage, errorMassage) ||
-                other.errorMassage == errorMassage) &&
+            const DeepCollectionEquality()
+                .equals(other._filteredTasks, _filteredTasks) &&
+            const DeepCollectionEquality()
+                .equals(other._groupedTasks, _groupedTasks) &&
+            const DeepCollectionEquality()
+                .equals(other._groupedProject, _groupedProject) &&
             (identical(other.activeFilter, activeFilter) ||
                 other.activeFilter == activeFilter) &&
-            const DeepCollectionEquality()
-                .equals(other._filteredTasks, _filteredTasks));
+            (identical(other.activeDateFilter, activeDateFilter) ||
+                other.activeDateFilter == activeDateFilter) &&
+            (identical(other.errorMassage, errorMassage) ||
+                other.errorMassage == errorMassage));
   }
 
   @override
@@ -359,13 +452,16 @@ class _TaskState implements TaskState {
       runtimeType,
       taskStatus,
       const DeepCollectionEquality().hash(_tasks),
-      errorMassage,
+      const DeepCollectionEquality().hash(_filteredTasks),
+      const DeepCollectionEquality().hash(_groupedTasks),
+      const DeepCollectionEquality().hash(_groupedProject),
       activeFilter,
-      const DeepCollectionEquality().hash(_filteredTasks));
+      activeDateFilter,
+      errorMassage);
 
   @override
   String toString() {
-    return 'TaskState(taskStatus: $taskStatus, tasks: $tasks, errorMassage: $errorMassage, activeFilter: $activeFilter, filteredTasks: $filteredTasks)';
+    return 'TaskState(taskStatus: $taskStatus, tasks: $tasks, filteredTasks: $filteredTasks, groupedTasks: $groupedTasks, groupedProject: $groupedProject, activeFilter: $activeFilter, activeDateFilter: $activeDateFilter, errorMassage: $errorMassage)';
   }
 }
 
@@ -380,9 +476,12 @@ abstract mixin class _$TaskStateCopyWith<$Res>
   $Res call(
       {TaskStatus taskStatus,
       List<TaskModel> tasks,
-      String? errorMassage,
+      List<TaskModel> filteredTasks,
+      Map<String, List<TaskModel>> groupedTasks,
+      Map<String, List<TaskModel>> groupedProject,
       FilterType activeFilter,
-      List<TaskModel> filteredTasks});
+      DateTime? activeDateFilter,
+      String errorMassage});
 }
 
 /// @nodoc
@@ -399,9 +498,12 @@ class __$TaskStateCopyWithImpl<$Res> implements _$TaskStateCopyWith<$Res> {
   $Res call({
     Object? taskStatus = null,
     Object? tasks = null,
-    Object? errorMassage = freezed,
-    Object? activeFilter = null,
     Object? filteredTasks = null,
+    Object? groupedTasks = null,
+    Object? groupedProject = null,
+    Object? activeFilter = null,
+    Object? activeDateFilter = freezed,
+    Object? errorMassage = null,
   }) {
     return _then(_TaskState(
       taskStatus: null == taskStatus
@@ -412,18 +514,30 @@ class __$TaskStateCopyWithImpl<$Res> implements _$TaskStateCopyWith<$Res> {
           ? _self._tasks
           : tasks // ignore: cast_nullable_to_non_nullable
               as List<TaskModel>,
-      errorMassage: freezed == errorMassage
-          ? _self.errorMassage
-          : errorMassage // ignore: cast_nullable_to_non_nullable
-              as String?,
-      activeFilter: null == activeFilter
-          ? _self.activeFilter
-          : activeFilter // ignore: cast_nullable_to_non_nullable
-              as FilterType,
       filteredTasks: null == filteredTasks
           ? _self._filteredTasks
           : filteredTasks // ignore: cast_nullable_to_non_nullable
               as List<TaskModel>,
+      groupedTasks: null == groupedTasks
+          ? _self._groupedTasks
+          : groupedTasks // ignore: cast_nullable_to_non_nullable
+              as Map<String, List<TaskModel>>,
+      groupedProject: null == groupedProject
+          ? _self._groupedProject
+          : groupedProject // ignore: cast_nullable_to_non_nullable
+              as Map<String, List<TaskModel>>,
+      activeFilter: null == activeFilter
+          ? _self.activeFilter
+          : activeFilter // ignore: cast_nullable_to_non_nullable
+              as FilterType,
+      activeDateFilter: freezed == activeDateFilter
+          ? _self.activeDateFilter
+          : activeDateFilter // ignore: cast_nullable_to_non_nullable
+              as DateTime?,
+      errorMassage: null == errorMassage
+          ? _self.errorMassage
+          : errorMassage // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }

@@ -4,7 +4,7 @@ import '../../task_model/task_model.dart';
 
 part 'add_task_response_model.g.dart';
 @JsonSerializable()
-class AddTaskResponseModel {
+class  AddTaskResponseModel {
   final String message;
 
   @JsonKey(name: 'todo')

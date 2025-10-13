@@ -19,7 +19,7 @@ Padding buildFilterButton(
     child: ElevatedButton(
       onPressed: () {
         if (!isActive) {
-          context.read<TaskCubit>().changeFilter(filterType);
+          context.read<TaskCubit>().changeTypeFilter(filterType);
         }
       },
       style: ElevatedButton.styleFrom(

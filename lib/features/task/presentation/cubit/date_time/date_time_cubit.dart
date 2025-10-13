@@ -65,4 +65,13 @@ class DateTimeCubit extends Cubit<DateTimeState> {
   void selectCalender(DateTime date) {
     emit(state.copyWith(initialSelectedDate: date));
   }
+
+  void setInitialDates(DateTime start, DateTime end) {
+    emit(state.copyWith(
+      selectStartDate: start,
+      selectEndDate: end,
+    ));
+
+  }
+
 }

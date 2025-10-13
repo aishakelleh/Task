@@ -50,21 +50,6 @@ class BottomNavBar extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  flex: 4,
-                  child: IconButton(
-                    color: currentIndex == 2
-                        ? AppColors.secondaryColor
-                        : AppColors.thirdColor,
-                    iconSize: currentIndex == 2 ? 25.sp : 20.sp,
-                    onPressed: () {
-                      context.read<ManagerCubit>().changePage(2);
-                    },
-                    icon: const Icon(
-                      Icons.article_outlined,
-                    ),
-                  ),
-                ),
-                Expanded(
                   flex: 1,
                   child: IconButton(
                     iconSize: currentIndex == 3 ? 25.sp : 20.sp,

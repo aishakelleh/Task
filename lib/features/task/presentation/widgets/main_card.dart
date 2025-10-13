@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:todoapp/core/theme/app_colors.dart';
+
 class MainCard extends StatelessWidget {
-  const MainCard({super.key});
+  final double allPercent;
+
+  const MainCard({super.key, required this.allPercent});
 
   @override
   Widget build(BuildContext context) {
+    final String progressText = '${(allPercent * 100).toInt()}%';
     return Card(
       color: AppColors.secondaryColor,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20.r)),
@@ -38,7 +42,7 @@ class MainCard extends StatelessWidget {
                       width: 60.w,
                       height: 60.h,
                       child: CircularProgressIndicator(
-                        value: 0.85,
+                        value: allPercent,
                         strokeWidth: 7,
                         valueColor:
                             const AlwaysStoppedAnimation<Color>(Colors.white),
@@ -46,7 +50,7 @@ class MainCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '85%',
+                      progressText,
                       style: TextStyle(
                           fontSize: 16.sp,
                           fontWeight: FontWeight.bold,

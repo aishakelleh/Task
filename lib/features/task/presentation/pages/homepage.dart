@@ -7,7 +7,6 @@ import 'package:todoapp/features/task/presentation/cubit/task/task_cubit.dart';
 import 'package:todoapp/features/task/presentation/pages/add_project_page.dart';
 import 'package:todoapp/features/task/presentation/pages/calender_page.dart';
 import 'package:todoapp/features/task/presentation/pages/dashboard_page.dart';
-import 'package:todoapp/features/task/presentation/pages/files_page.dart';
 import 'package:todoapp/features/task/presentation/pages/profile_page.dart';
 
 import '../cubit/date_time/date_time_cubit.dart';
@@ -19,7 +18,6 @@ class Homepage extends StatelessWidget {
   List<Widget> pages =const [
     DashboardPage(),
     CalenderPage(),
-    FilesPage(),
     ProfilePage(),
   ];
 
@@ -51,7 +49,7 @@ class Homepage extends StatelessWidget {
         floatingActionButton: Container(
           decoration: BoxDecoration(boxShadow: [
             BoxShadow(
-              offset: const Offset(0, 7),
+              offset: const Offset(0, 4),
               spreadRadius: 4,
               blurRadius: 5,
               color: AppColors.thirdColor,
